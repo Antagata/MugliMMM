@@ -4,207 +4,335 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MUGLI — Musician · Singer · Songwriter</title>
-  <meta name="description" content="MUGLI — musician, singer, and songwriter. Official website." />
+  <meta name="description" content="MUGLI — musician, singer, songwriter. A glitch in the system. A weapon tuned to distort the signal, not the soul." />
+  <meta property="og:title" content="MUGLI — Musician · Singer · Songwriter" />
+  <meta property="og:description" content="A glitch in the system. Magnetic. Ambiguous. Unforgettable." />
+  <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
-  <!-- NAV -->
+  <!-- Global grain overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <!-- ── NAV ─────────────────────────────────────────── -->
   <nav class="nav" id="nav">
     <a href="#hero" class="nav-logo">MUGLI</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
-    <ul class="nav-links" id="navLinks">
+    <ul class="nav-links" id="navLinks" role="list">
       <li><a href="#about">About</a></li>
-      <li><a href="#albums">Albums</a></li>
+      <li><a href="#albums">Trilogy</a></li>
       <li><a href="#listen">Listen</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </nav>
 
-  <!-- HERO -->
+  <!-- ── HERO ───────────────────────────────────────── -->
   <section class="hero" id="hero">
-    <div class="hero-noise"></div>
-    <div class="hero-content">
-      <p class="hero-eyebrow">Musician &middot; Singer &middot; Songwriter</p>
-      <h1 class="hero-name">
-        <span class="hero-name-m">M</span><span class="hero-name-rest">UGLI</span>
-      </h1>
-      <p class="hero-tagline">Where melody meets memory.</p>
-      <a href="#albums" class="btn-primary">Discover the Music</a>
+
+    <!-- Sacred geometry field -->
+    <div class="hero-geo" aria-hidden="true">
+      <svg class="geo-svg" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+            <path d="M 60 0 L 0 0 0 60" fill="none" stroke="rgba(200,150,42,0.06)" stroke-width="0.5"/>
+          </pattern>
+          <radialGradient id="gfade" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="white" stop-opacity="1"/>
+            <stop offset="75%" stop-color="white" stop-opacity="0.4"/>
+            <stop offset="100%" stop-color="white" stop-opacity="0"/>
+          </radialGradient>
+          <mask id="gmask">
+            <rect width="1000" height="1000" fill="url(#gfade)"/>
+          </mask>
+        </defs>
+        <rect width="1000" height="1000" fill="url(#grid)" mask="url(#gmask)"/>
+        <!-- Phi proportion lines -->
+        <g mask="url(#gmask)">
+          <line x1="0" y1="382" x2="1000" y2="382" stroke="rgba(200,150,42,0.05)" stroke-width="0.5"/>
+          <line x1="0" y1="618" x2="1000" y2="618" stroke="rgba(200,150,42,0.05)" stroke-width="0.5"/>
+          <line x1="382" y1="0" x2="382" y2="1000" stroke="rgba(200,150,42,0.05)" stroke-width="0.5"/>
+          <line x1="618" y1="0" x2="618" y2="1000" stroke="rgba(200,150,42,0.05)" stroke-width="0.5"/>
+        </g>
+        <!-- Concentric orbital rings -->
+        <g mask="url(#gmask)" class="geo-orbit">
+          <circle cx="500" cy="500" r="100" fill="none" stroke="rgba(200,150,42,0.14)" stroke-width="0.5"/>
+          <circle cx="500" cy="500" r="180" fill="none" stroke="rgba(200,150,42,0.10)" stroke-width="0.5"/>
+          <circle cx="500" cy="500" r="280" fill="none" stroke="rgba(200,150,42,0.07)" stroke-width="0.5"/>
+          <circle cx="500" cy="500" r="400" fill="none" stroke="rgba(200,150,42,0.04)" stroke-width="0.5"/>
+          <circle cx="500" cy="500" r="490" fill="none" stroke="rgba(200,150,42,0.025)" stroke-width="0.5"/>
+        </g>
+        <!-- Signal ellipse (distorted / glitched orbit) -->
+        <g mask="url(#gmask)" class="geo-signal-ring">
+          <ellipse cx="500" cy="500" rx="155" ry="230"
+            fill="none" stroke="rgba(0,210,230,0.09)" stroke-width="1"
+            stroke-dasharray="6 12"/>
+        </g>
+      </svg>
     </div>
-    <div class="hero-scroll-indicator">
-      <span>Scroll</span>
-      <div class="scroll-line"></div>
+
+    <!-- Content -->
+    <div class="hero-content">
+
+      <!-- Signal label -->
+      <div class="hero-signal-tag" aria-hidden="true">
+        <span class="mono">SIGNAL_001</span>
+        <span class="signal-dot"></span>
+        <span class="mono">EST. 2025</span>
+      </div>
+
+      <!-- Portrait -->
+      <div class="hero-portrait-wrap">
+        <div class="portrait-geo-ring ring-1"></div>
+        <div class="portrait-geo-ring ring-2"></div>
+        <div class="hero-portrait">
+          <img src="Assets/Mugli selected pics/Rainbow 1.jpg" alt="MUGLI — musician, singer, songwriter" loading="eager" />
+        </div>
+        <div class="corner tl"></div>
+        <div class="corner tr"></div>
+        <div class="corner bl"></div>
+        <div class="corner br"></div>
+      </div>
+
+      <!-- Name -->
+      <h1 class="hero-name glitch" data-text="MUGLI">MUGLI</h1>
+
+      <!-- Role -->
+      <p class="hero-role mono">MUSICIAN &nbsp;·&nbsp; SINGER &nbsp;·&nbsp; SONGWRITER</p>
+
+      <!-- Tagline -->
+      <p class="hero-tagline">
+        <em>A glitch in the system.<br>
+        A weapon tuned to distort the signal,<br>
+        not the soul.</em>
+      </p>
+
+      <!-- CTAs -->
+      <div class="hero-ctas">
+        <a href="#albums" class="btn-primary">Explore the Trilogy</a>
+        <a href="#about" class="btn-ghost">Who is Mugli?</a>
+      </div>
+
+    </div><!-- /hero-content -->
+
+    <!-- Six-stripe bar — Mugli's shirt motif -->
+    <div class="stripe-bar" aria-hidden="true">
+      <div class="s"></div><div class="s"></div><div class="s"></div>
+      <div class="s"></div><div class="s"></div><div class="s"></div>
+    </div>
+
+  </section><!-- /hero -->
+
+  <!-- ── MANIFESTO ──────────────────────────────────── -->
+  <section class="manifesto" id="manifesto" aria-label="Artist manifesto">
+    <div class="manifesto-bg" aria-hidden="true">
+      <img src="Assets/Mugli selected pics/Bolgia.png" alt="" />
+    </div>
+    <div class="manifesto-inner container">
+      <div class="manifesto-label mono reveal">MANIFESTO // LAYER_02</div>
+      <blockquote class="manifesto-quote">
+        <p class="reveal reveal-delay-1">Mugli is the outcome of a weapon forged<br>in the same mold as mass media —</p>
+        <p class="reveal reveal-delay-2">but tuned to <em>distort the signal</em>,<br>not the soul.</p>
+        <p class="reveal reveal-delay-3">He embodies a glitch in the system —<br>a performer whose charisma confuses the algorithm.</p>
+        <p class="reveal reveal-delay-4">Simultaneously celebratory and subversive.<br><em>Magnetic. Ambiguous. Unforgettable.</em></p>
+      </blockquote>
     </div>
   </section>
 
-  <!-- ABOUT -->
-  <section class="section about" id="about">
-    <div class="container">
-      <div class="about-grid">
-        <div class="about-text">
-          <span class="section-label">The Artist</span>
-          <h2 class="section-title">A voice born<br /><em>out of silence.</em></h2>
-          <p>MUGLI is a musician, singer, and songwriter whose work defies easy categorisation. Drawing from the deep well of personal experience, MUGLI crafts songs that breathe with honesty — layered arrangements, intimate vocals, and lyrics that linger long after the music fades.</p>
-          <p>Each record is a chapter. Each note, a confession. The journey has only just begun.</p>
-        </div>
-        <div class="about-visual">
-          <div class="about-canvas">
-            <div class="about-canvas-inner">
-              <div class="vinyl-ring">
-                <div class="vinyl-inner">
-                  <span>MUGLI</span>
-                </div>
-              </div>
-            </div>
-          </div>
+  <!-- ── ABOUT ──────────────────────────────────────── -->
+  <section class="about section" id="about">
+    <div class="container about-grid">
+
+      <!-- Portrait column -->
+      <div class="about-portrait-col reveal">
+        <div class="leo-frame">
+          <img src="Assets/Mugli selected pics/me digi 1.jpg" alt="MUGLI performing" loading="lazy" />
+          <div class="leo-vignette" aria-hidden="true"></div>
+          <div class="leo-corner tl"></div>
+          <div class="leo-corner tr"></div>
+          <div class="leo-corner bl"></div>
+          <div class="leo-corner br"></div>
+          <div class="leo-label mono" aria-hidden="true">PORTRAIT // THE MUSICIAN</div>
         </div>
       </div>
+
+      <!-- Text column -->
+      <div class="about-text-col">
+        <span class="section-label reveal">The Artist</span>
+        <h2 class="section-title reveal">Strange beauty.<br><em>Raw emotion.</em></h2>
+        <p class="reveal">Clean-shaven with a gentle, almost angelic face. No makeup — just raw expression. The signature beret, slightly tilted. The shirt: bold, wide black-and-white horizontal stripes. Exactly six. High-waisted black trousers, tapered with quiet elegance.</p>
+        <p class="reveal">Mugli moves with expressive, theatrical energy — playful, dramatic, fluid — blending dance, mime, and unfiltered emotion. His gestures are bold and poetic, as if improvising rituals from a language only he understands.</p>
+        <p class="reveal">His presence radiates <em>strange beauty</em> and a touch of Italian surrealism. He appears like a dream figure, alive at the intersection of art, performance, and a signal the world hasn't decoded yet.</p>
+        <div class="about-coords mono reveal">
+          <span>LAT 43°46′N</span>
+          <span class="sep">/</span>
+          <span>LON 11°15′E</span>
+          <span class="sep">/</span>
+          <span>2025</span>
+        </div>
+      </div>
+
     </div>
   </section>
 
-  <!-- ALBUMS -->
-  <section class="section albums" id="albums">
+  <!-- ── ALBUMS ─────────────────────────────────────── -->
+  <section class="albums section" id="albums">
     <div class="container">
-      <span class="section-label">Discography</span>
-      <h2 class="section-title">Three chapters.<br /><em>One story.</em></h2>
+
+      <div class="albums-header">
+        <span class="section-label reveal">Discography</span>
+        <h2 class="section-title reveal">The Trilogy</h2>
+        <p class="albums-intro reveal">Three chapters. One coherent emotional evolution — from abundance to intimacy to cosmic signal.</p>
+      </div>
+
       <div class="albums-grid">
 
-        <!-- Album 1 — Released -->
-        <article class="album-card album-released">
-          <div class="album-art">
-            <div class="album-art-inner">
-              <div class="album-geometry">
-                <div class="geo-circle-1"></div>
-                <div class="geo-circle-2"></div>
-                <div class="geo-line"></div>
-              </div>
-              <span class="album-art-title">I</span>
-            </div>
+        <!-- Vol. I — Tutte cose -->
+        <article class="album-card reveal" data-album="1">
+          <a href="#listen" class="album-card-inner" tabindex="-1" aria-hidden="true"></a>
+          <div class="album-img-wrap">
+            <img src="Assets/Mugli selected pics/mugli.jpg" alt="Tutte cose" loading="lazy" />
+            <div class="album-img-overlay"></div>
+            <span class="album-num mono">01</span>
           </div>
-          <div class="album-info">
-            <span class="album-badge released">Released</span>
-            <h3 class="album-name">Untitled, Vol. I</h3>
-            <p class="album-desc">The debut. Raw, honest, and uncompromising. A collection of songs written across years of silence and searching.</p>
-            <div class="album-meta">
-              <span class="album-tracks">Coming soon</span>
-            </div>
+          <div class="album-body">
+            <span class="album-status released mono">● Released</span>
+            <h3 class="album-title">Tutte cose</h3>
+            <p class="album-meaning mono-sm">All things</p>
+            <p class="album-desc">Fragments of life pressed into sound. Abundance, memory, movement — the beautiful overload of modern experience. Everything at once.</p>
+            <div class="album-cta mono">▶ Stream Now</div>
           </div>
         </article>
 
-        <!-- Album 2 — WIP -->
-        <article class="album-card album-wip">
-          <div class="album-art">
-            <div class="album-art-inner wip-art">
-              <div class="album-geometry">
-                <div class="geo-square-1"></div>
-                <div class="geo-square-2"></div>
-              </div>
-              <span class="album-art-title">II</span>
-              <div class="wip-overlay">
-                <span>In Progress</span>
-              </div>
-            </div>
+        <!-- Vol. II — Quasi vivo -->
+        <article class="album-card reveal reveal-delay-1" data-album="2">
+          <div class="album-img-wrap">
+            <img src="Assets/Mugli selected pics/ggg.png" alt="Quasi vivo" loading="lazy" />
+            <div class="album-img-overlay"></div>
+            <span class="album-num mono">02</span>
           </div>
-          <div class="album-info">
-            <span class="album-badge wip">Work in Progress</span>
-            <h3 class="album-name">Untitled, Vol. II</h3>
-            <p class="album-desc">The second chapter takes shape in the studio. Darker, wider, and more orchestral. Something is coming.</p>
-            <div class="album-meta">
-              <span class="album-tracks">In studio</span>
-            </div>
+          <div class="album-body">
+            <span class="album-status wip mono">◈ In Progress</span>
+            <h3 class="album-title">Quasi vivo</h3>
+            <p class="album-meaning mono-sm">Almost alive</p>
+            <p class="album-desc">Suspended between dream and sensation — delicate, playful, uncertain, deeply human. Someone rediscovering what it means to feel.</p>
+            <div class="album-cta wip-cta mono">◈ In Studio</div>
           </div>
         </article>
 
-        <!-- Album 3 — WIP -->
-        <article class="album-card album-wip">
-          <div class="album-art">
-            <div class="album-art-inner wip-art">
-              <div class="album-geometry">
-                <div class="geo-triangle"></div>
-              </div>
-              <span class="album-art-title">III</span>
-              <div class="wip-overlay">
-                <span>In Progress</span>
-              </div>
-            </div>
+        <!-- Vol. III — Soft Signal -->
+        <article class="album-card reveal reveal-delay-2" data-album="3">
+          <div class="album-img-wrap">
+            <img src="Assets/Mugli selected pics/Bolgia.png" alt="Soft Signal" loading="lazy" />
+            <div class="album-img-overlay"></div>
+            <span class="album-num mono">03</span>
           </div>
-          <div class="album-info">
-            <span class="album-badge wip">Work in Progress</span>
-            <h3 class="album-name">Untitled, Vol. III</h3>
-            <p class="album-desc">The final piece of a trilogy. Still forming. Still breathing. Listen for the signal.</p>
-            <div class="album-meta">
-              <span class="album-tracks">Early stage</span>
-            </div>
+          <div class="album-body">
+            <span class="album-status wip mono">◈ In Progress</span>
+            <h3 class="album-title">Soft Signal</h3>
+            <p class="album-meaning mono-sm">Frequency · touch · transmission</p>
+            <p class="album-desc">Frequencies and touch. Color as emotion. Sound as wave. The universe listening back through the noise — vulnerable, universal, dreamlike.</p>
+            <div class="album-cta wip-cta mono">◈ Early Stage</div>
           </div>
         </article>
 
+      </div><!-- /albums-grid -->
+
+      <!-- Trilogy progression visual -->
+      <div class="trilogy-arc reveal">
+        <div class="arc-item">
+          <span class="mono">01</span>
+          <div class="arc-label">Tutte cose</div>
+          <div class="arc-sub">Abundance</div>
+        </div>
+        <div class="arc-arrow">→</div>
+        <div class="arc-item">
+          <span class="mono">02</span>
+          <div class="arc-label">Quasi vivo</div>
+          <div class="arc-sub">Intimacy</div>
+        </div>
+        <div class="arc-arrow">→</div>
+        <div class="arc-item">
+          <span class="mono">03</span>
+          <div class="arc-label">Soft Signal</div>
+          <div class="arc-sub">Cosmos</div>
+        </div>
       </div>
+
     </div>
   </section>
 
-  <!-- LISTEN -->
-  <section class="section listen" id="listen">
+  <!-- ── LISTEN ─────────────────────────────────────── -->
+  <section class="listen section" id="listen">
     <div class="container listen-inner">
       <div class="listen-text">
-        <span class="section-label">Stream</span>
-        <h2 class="section-title">Listen<br /><em>everywhere.</em></h2>
-        <p>MUGLI's music is available across all major streaming platforms. Find your preferred home for sound and let the music find you.</p>
+        <span class="section-label reveal">Stream</span>
+        <h2 class="section-title reveal">Listen<br><em>everywhere.</em></h2>
+        <p class="reveal">MUGLI's music crosses every platform, every signal, every frequency. Find your home for sound and let the music find you.</p>
       </div>
       <div class="platforms">
-        <a href="#" class="platform-link" aria-label="Spotify">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+        <a href="#" class="platform-link reveal">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
           <span>Spotify</span>
         </a>
-        <a href="#" class="platform-link" aria-label="Apple Music">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.994 6.124a9.23 9.23 0 00-.24-2.19c-.317-1.31-1.062-2.31-2.18-3.043a5.022 5.022 0 00-1.769-.75c-.69-.144-1.389-.171-2.086-.171h-9.5c-.696 0-1.395.027-2.086.172a4.96 4.96 0 00-1.769.75C3.308 1.773 2.57 2.754 2.24 4.07a9.225 9.225 0 00-.241 2.19C2 6.45 2 6.783 2 7.1v9.8c0 .317 0 .65.008.976a9.228 9.228 0 00.24 2.19c.317 1.31 1.062 2.31 2.18 3.043a5.022 5.022 0 001.769.75c.69.144 1.389.171 2.086.171h9.5c.696 0 1.395-.027 2.086-.172a4.959 4.959 0 001.769-.75c1.118-.734 1.863-1.734 2.18-3.043a9.235 9.235 0 00.241-2.19c.009-.326.009-.659.009-.976V7.1c0-.317 0-.65-.009-.976zM17.5 12.5l-5.75 3.3a.5.5 0 01-.75-.43v-6.6a.5.5 0 01.75-.43L17.5 11.6a.5.5 0 010 .9z"/></svg>
+        <a href="#" class="platform-link reveal reveal-delay-1">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.994 6.124a9.23 9.23 0 00-.24-2.19c-.317-1.31-1.062-2.31-2.18-3.043a5.022 5.022 0 00-1.769-.75c-.69-.144-1.389-.171-2.086-.171h-9.5c-.696 0-1.395.027-2.086.172a4.96 4.96 0 00-1.769.75C3.308 1.773 2.57 2.754 2.24 4.07a9.225 9.225 0 00-.241 2.19C2 6.45 2 6.783 2 7.1v9.8c0 .317 0 .65.008.976a9.228 9.228 0 00.24 2.19c.317 1.31 1.062 2.31 2.18 3.043a5.022 5.022 0 001.769.75c.69.144 1.389.171 2.086.171h9.5c.696 0 1.395-.027 2.086-.172a4.959 4.959 0 001.769-.75c1.118-.734 1.863-1.734 2.18-3.043a9.235 9.235 0 00.241-2.19c.009-.326.009-.659.009-.976V7.1c0-.317 0-.65-.009-.976zM17.5 12.5l-5.75 3.3a.5.5 0 01-.75-.43v-6.6a.5.5 0 01.75-.43L17.5 11.6a.5.5 0 010 .9z"/></svg>
           <span>Apple Music</span>
         </a>
-        <a href="#" class="platform-link" aria-label="YouTube Music">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+        <a href="#" class="platform-link reveal reveal-delay-2">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
           <span>YouTube</span>
         </a>
-        <a href="#" class="platform-link" aria-label="SoundCloud">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.56 8.87V17h8.76c1.1 0 1.68-.5 1.68-1.25 0-.65-.4-1.11-1.03-1.24.13-.25.2-.54.2-.84 0-1.04-.84-1.88-1.88-1.88-.16 0-.31.02-.46.06-.21-1.42-1.43-2.51-2.9-2.51-1.31 0-2.43.85-2.85 2.04a1.39 1.39 0 00-.52-.12c-.77 0-1.38.55-1.38 1.22 0 .04 0 .08.01.12-.56.09-.99.58-.99 1.16 0 .02 0 .05.01.07H1v-.67a5.06 5.06 0 01.13-1.19c.08-.35.2-.68.36-.98.32-.6.8-1.1 1.37-1.44.26-.16.53-.28.82-.37.28-.09.58-.14.89-.14.2 0 .39.02.57.07a4.52 4.52 0 012.9-3.7c.54-.18 1.11-.28 1.7-.28.71 0 1.38.14 1.98.4.39.17.75.39 1.07.66z"/></svg>
+        <a href="#" class="platform-link reveal reveal-delay-3">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1.175 12.225C.692 12.225 0 12.95 0 13.433V17.5c0 .484.692 1.209 1.175 1.209h.508V12.225h-.508zM22.825 12.225h-.508v6.483h.508C23.308 18.708 24 17.983 24 17.5v-4.067c0-.484-.692-1.208-1.175-1.208zM15.354 8.208c-2.31 0-4.392.83-6.015 2.19C7.71 11.558 6.694 13.559 6.694 15.8c0 4.254 3.857 7.708 8.66 7.708 4.8 0 8.657-3.454 8.657-7.708 0-2.24-1.017-4.242-2.645-5.402a9.09 9.09 0 00-6.012-2.19zm0 13.283c-2.93 0-5.308-2.485-5.308-5.55 0-3.064 2.378-5.55 5.308-5.55 2.93 0 5.308 2.486 5.308 5.55 0 3.065-2.378 5.55-5.308 5.55z"/></svg>
           <span>SoundCloud</span>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- CONTACT -->
-  <section class="section contact" id="contact">
-    <div class="container">
-      <div class="contact-inner">
-        <span class="section-label">Get in Touch</span>
-        <h2 class="section-title">Let's<br /><em>connect.</em></h2>
-        <p class="contact-sub">For bookings, press inquiries, collaborations, or just to say hello.</p>
-        <a href="mailto:contact@mugli.com" class="btn-primary">Send a Message</a>
-        <div class="social-links">
-          <a href="#" class="social-link" aria-label="Instagram">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
-          </a>
-          <a href="#" class="social-link" aria-label="TikTok">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V9.58a8.28 8.28 0 004.84 1.55V7.68a4.85 4.85 0 01-1.07-.99z"/></svg>
-          </a>
-          <a href="#" class="social-link" aria-label="Facebook">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-          </a>
-        </div>
+  <!-- ── CONTACT ────────────────────────────────────── -->
+  <section class="contact section" id="contact">
+    <div class="container contact-inner">
+      <span class="section-label reveal">Get in Touch</span>
+      <h2 class="section-title reveal">Connect.<br><em>Send a signal.</em></h2>
+      <p class="contact-sub reveal">Bookings · Press · Collaborations<br>Or just a signal sent into the void.</p>
+      <a href="mailto:contact@mugli.com" class="btn-primary reveal">Send a Message</a>
+
+      <div class="social-links reveal">
+        <a href="#" class="social-link" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V9.58a8.28 8.28 0 004.84 1.55V7.68a4.85 4.85 0 01-1.07-.99z"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.495 6.205a3.007 3.007 0 00-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 00.527 6.205a31.247 31.247 0 00-.522 5.805 31.247 31.247 0 00.522 5.783 3.007 3.007 0 002.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 002.088-2.088 31.247 31.247 0 00.5-5.783 31.247 31.247 0 00-.5-5.805zM9.609 15.601V8.408l6.264 3.602z"/></svg>
+        </a>
+        <a href="#" class="social-link" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
       </div>
+
+      <!-- MUGLI logo as contact section visual -->
+      <div class="contact-logo-wrap reveal">
+        <img src="Assets/Mugli selected pics/Immagine.png" alt="MUGLI" class="contact-logo" loading="lazy" />
+      </div>
+
     </div>
   </section>
 
-  <!-- FOOTER -->
+  <!-- ── FOOTER ─────────────────────────────────────── -->
   <footer class="footer">
     <div class="container footer-inner">
-      <span class="footer-logo">MUGLI</span>
-      <p class="footer-copy">&copy; 2025 MUGLI. All rights reserved.</p>
+      <span class="footer-name">MUGLI</span>
+      <p class="footer-copy">&copy; 2025 MUGLI &nbsp;·&nbsp; All rights reserved</p>
+      <span class="footer-signal mono">SIG_END ■</span>
     </div>
   </footer>
 
